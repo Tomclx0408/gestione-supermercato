@@ -5,7 +5,6 @@ from getpass import getpass
 
 
 def crea_hash(password, sale):
-    # Calcola l'hash della password con una funzione standard di Python.
     return pbkdf2_hmac('sha256', password.encode(), sale.encode(), 600000).hex()
 
 
