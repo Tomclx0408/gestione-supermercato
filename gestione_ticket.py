@@ -22,6 +22,7 @@ class GestoreTicket:
         verifica(utente, ['dipendente'])
         tipo = input('Tipo (Ferie/Problema/Generica): ').strip().capitalize()
         messaggio = input('Messaggio: ').strip()
+        
         if tipo not in ['Ferie', 'Problema', 'Generica'] or not messaggio:
             raise ValueError('Tipo o messaggio non valido')
         ticket = Ticket(len(self.tickets) + 1, utente, tipo, messaggio)
@@ -39,6 +40,7 @@ class GestoreTicket:
         verifica(utente, ['manager'])
         idTicket = int(input('ID ticket: '))
         decisione = input('Accettato/Rifiutato: ').strip().capitalize()
+        
         if decisione not in ['Accettato', 'Rifiutato']:
             raise ValueError('Decisione non valida')
         for t in self.tickets:
