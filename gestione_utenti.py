@@ -64,15 +64,19 @@ class GestoreAccount:
             username = input('Username: ').strip()
             password = getpass('Nuova password: ')
             ruolo = input('Ruolo (dipendente/manager/admin): ').strip().lower()
+            
             if not username or username == '0' or len(password) < 8:
                 raise ValueError('Username non valido o password troppo corta (minimo 8)')
             if ruolo not in ['dipendente', 'manager', 'admin']:
                 raise ValueError('Ruolo non valido')
+                
             for u in self.utenti:
                 if u.username == username and u != account:
                     raise ValueError('Username già utilizzato')
+                    
             if account == utente and ruolo != 'admin':
                 raise ValueError('Non puoi rimuovere il tuo ruolo di amministratore')
+                
             if account is None:
                 self.utenti.append(Utente(self.prossimoId, username, password, ruolo))
                 self.prossimoId += 1
