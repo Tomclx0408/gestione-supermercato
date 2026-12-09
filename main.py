@@ -23,6 +23,7 @@ def main():
                 utente = account.autentica(username, getpass('Password: '))
                 continue
             print('\nMENU', utente.ruolo.upper(), '-', utente.username)
+            
             if utente.ruolo in ['dipendente', 'manager']:
                 print('1. Visualizza prodotti\n2. Modifica quantità')
             if utente.ruolo == 'manager':
@@ -32,6 +33,7 @@ def main():
             else:
                 print('7. Gestione account\n8. Consulta log errori')
             scelta = input('0. Logout\nScelta: ')
+            
             origine = 'Menu - scelta ' + scelta
             if scelta == '0':
                 utente = None
